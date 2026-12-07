@@ -218,7 +218,7 @@ def build_label_sleeve(mat_label, center_u=0.5):
     return obj
 
 
-def make_materials(label_path):
+def make_materials(label_path, transparent_label=False):
     # 1. Brushed Aluminum Material
     mat_metal = bpy.data.materials.new("BrushedAluminum")
     mat_metal.use_nodes = True
@@ -260,7 +260,7 @@ def make_materials(label_path):
         if n.type == "BSDF_PRINCIPLED":
             n.inputs["Base Color"].default_value = (0.76, 0.77, 0.79, 1.0)
 
-    # 3. Printed Craft Label Material (tactile matte-satin BOPP — 100% faithful artwork color)
+    # 3. Printed Craft Label Material (opaque white vinyl OR clear transparent film over aluminum)
     mat_label = bpy.data.materials.new("PrintedLabel")
     mat_label.use_nodes = True
     nt = mat_label.node_tree
@@ -276,21 +276,31 @@ def make_materials(label_path):
     tex.interpolation = "Cubic"
 
     bsdf.inputs["Metallic"].default_value = 0.0
-    bsdf.inputs["Roughness"].default_value = 0.42
+    bsdf.inputs["Roughness"].default_value = 0.36 if transparent_label else 0.42
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.32
+        bsdf.inputs["Specular IOR Level"].default_value = 0.34
     if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = 0.05
-        bsdf.inputs["Coat Roughness"].default_value = 0.30
+        bsdf.inputs["Coat Weight"].default_value = 0.08 if transparent_label else 0.05
+        bsdf.inputs["Coat Roughness"].default_value = 0.26
 
-    # Composite transparent PNG areas over clean white vinyl label stock
-    mix_white = nt.nodes.new("ShaderNodeMix")
-    mix_white.data_type = "RGBA"
-    mix_white.inputs[6].default_value = (1.0, 1.0, 1.0, 1.0)
-    nt.links.new(tex.outputs["Alpha"], mix_white.inputs["Factor"])
-    nt.links.new(tex.outputs["Color"], mix_white.inputs[7])
-    nt.links.new(mix_white.outputs[2], bsdf.inputs["Base Color"])
-    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    if transparent_label:
+        # Clear film BOPP sticker: transparent where alpha=0 so brushed aluminum gleams through!
+        transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix_shader = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(tex.outputs["Alpha"], mix_shader.inputs["Fac"])
+        nt.links.new(transp.outputs["BSDF"], mix_shader.inputs[1])
+        nt.links.new(bsdf.outputs["BSDF"], mix_shader.inputs[2])
+        nt.links.new(mix_shader.outputs["Shader"], out.inputs["Surface"])
+    else:
+        # Opaque white vinyl stock: composite any transparent areas over pure white
+        mix_white = nt.nodes.new("ShaderNodeMix")
+        mix_white.data_type = "RGBA"
+        mix_white.inputs[6].default_value = (1.0, 1.0, 1.0, 1.0)
+        nt.links.new(tex.outputs["Alpha"], mix_white.inputs["Factor"])
+        nt.links.new(tex.outputs["Color"], mix_white.inputs[7])
+        nt.links.new(mix_white.outputs[2], bsdf.inputs["Base Color"])
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     return mat_metal, mat_tab, mat_label
 
@@ -491,15 +501,18 @@ def configure_render(output_path, width=840, height=1160, samples=44):
     scene.view_settings.exposure = -0.35
 
 
-def render_single(label_path, output_path, center_u=0.5, width=840, height=1160, samples=44):
+def render_single(label_path, output_path, center_u=0.5, width=840, height=1160, samples=44, transparent_label=False):
     clear_scene()
-    mat_metal, mat_tab, mat_label = make_materials(label_path)
+    mat_metal, mat_tab, mat_label = make_materials(label_path, transparent_label=transparent_label)
     build_aluminum_can(mat_metal, mat_tab)
-    build_label_sleeve(mat_label, center_u=center_u)
+    sleeve = build_label_sleeve(mat_label, center_u=center_u)
+    if transparent_label:
+        sleeve.visible_shadow = False
     setup_studio_world()
     setup_studio_lights()
     setup_camera()
     configure_render(output_path, width=width, height=height, samples=samples)
+    bpy.context.scene.cycles.transparent_max_bounces = 4
     bpy.ops.render.render(write_still=True)
 
 
@@ -518,4 +531,5 @@ if __name__ == "__main__":
             width=job.get("width", 840),
             height=job.get("height", 1160),
             samples=job.get("samples", 44),
+            transparent_label=job.get("transparent_label", False),
         )
