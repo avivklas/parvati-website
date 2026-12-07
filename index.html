@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מבשלת פרוואטי — בירה ביתית חיה, טרייה וכשותית | בת שלמה</title>
+  <meta name="description" content="מבשלת פרוואטי בבת שלמה — שמונה בירות קראפט חיות, רעננות וכשותיות בפחיות 330 מ״ל. צרו קשר ובואו לקחת בירה טרייה מהמבשלה הביתית.">
+  <meta property="og:title" content="Parvati Brewing Co. — מבשלת פרוואטי">
+  <meta property="og:description" content="שמונה בירות ביתיות חיות, טריות וכשותיות מבת שלמה. תרימו טלפון ובואו לקחת פחיות קרות.">
+  <meta property="og:image" content="assets/logo_teal.png">
+  <link rel="icon" type="image/png" href="assets/logo_teal.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── STICKY EDITORIAL HEADER ──────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Parvati Brewing Co.">
+        <img class="brand-logo" src="assets/logo_teal.png" alt="Parvati Brewing Co. logo" width="48" height="48">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">מבשלת פרוואטי</span>
+          <span class="brand-sub" dir="ltr" data-i18n="brandSub">PARVATI BREWING CO.</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#beers" data-i18n="navBeers">הבירות</a>
+        <a href="#story" data-i18n="navStory">הסיפור שלנו</a>
+        <a href="#visit" data-i18n="navVisit">בואו לבקר</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="he" aria-pressed="true">עב</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="header-phone" href="tel:+972506581791" aria-label="Call Parvati Brewery 050-6581791">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span dir="ltr" data-i18n="callShort">050-6581791</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#beers" data-i18n="navBeers">הבירות</a>
+      <a href="#story" data-i18n="navStory">הסיפור שלנו</a>
+      <a href="#visit" data-i18n="navVisit">בואו לבקר</a>
+      <a class="mobile-call" href="tel:+972506581791" dir="ltr">050-6581791</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ── HERO: SPLIT RECTILINEAR EDITORIAL GRID (NO ARCH) ────────────────── -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <p class="hero-kicker" data-i18n="heroKicker">מבשלה ביתית · בת שלמה</p>
+          <h1 class="hero-title" data-i18n-html="heroTitle">באצ׳ים קטנים.<br>הרבה כשות.</h1>
+          <div class="hero-spec-strip" id="heroSpecStrip"></div>
+          <p class="hero-lead" data-i18n="heroLead">
+            זוג אחד, מבשלה קטנה בבית בבת שלמה, ושמונה בירות חיות, טריות ומלאות אופי — מבושלות לאט, ממולאות בפחיות טריות ומחכות לכם במקרר.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#beers" data-i18n="heroBtnBeers">לגלות את 8 הבירות</a>
+            <a class="btn btn-outline" href="#visit" data-i18n="heroBtnVisit">איך קופצים לקנות?</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="studio-frame">
+            <div class="studio-top">
+              <span id="heroCounter" dir="ltr">01 / 08</span>
+              <span data-i18n="studioBadge">פחית 330 מ״ל · תווית מקורית</span>
+            </div>
+
+            <div class="studio-can-wrap">
+              <button type="button" class="studio-nav-btn studio-nav-prev" id="heroPrevBtn" aria-label="Previous beer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+
+              <div class="studio-can-stage" id="heroCanStage" title="Inspect can">
+                <div class="can-shadow" aria-hidden="true"></div>
+                <img class="studio-can-img" id="heroCanImg" src="assets/cans/bon_voyage.png" alt="Bon Voyage 330ml craft beer can" width="840" height="1160">
+              </div>
+
+              <button type="button" class="studio-nav-btn studio-nav-next" id="heroNextBtn" aria-label="Next beer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="studio-bottom">
+              <div class="studio-beer-meta">
+                <div class="studio-beer-name">
+                  <span class="beer-dot" id="heroBeerDot" aria-hidden="true"></span>
+                  <span id="heroBeerName">Bon Voyage</span>
+                </div>
+                <div class="studio-beer-style" id="heroBeerStyle" dir="ltr">Bright IPA · 5.5% · 330ml</div>
+              </div>
+              <button type="button" class="studio-inspect-btn" id="heroInspectBtn" data-i18n="studioInspect">להציץ מקרוב</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SPECIMEN INDEX BAR (ALL 8 BEERS) ───────────────────────────────── -->
+    <nav class="specimen-strip" aria-label="Beer quick selector">
+      <div class="container">
+        <div class="specimen-strip-grid" id="specimenStripGrid"></div>
+      </div>
+    </nav>
+
+    <!-- ── THE 8 BEERS GALLERY ────────────────────────────────────────────── -->
+    <section class="section" id="beers">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow" data-i18n="beersEyebrow">הליין שלנו · 01–08</p>
+            <h2 class="section-title" data-i18n="beersTitle">שמונה בירות, שמונה עולמות</h2>
+            <p class="section-subtitle" data-i18n="beersSubtitle">
+              כל בירה מבושלת אצלנו בבאצ׳ קטן, נכנסת טרייה לפחית 330 מ״ל ויוצאת עם איור מקורי משלה.
+            </p>
+          </div>
+
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter beers by style">
+            <button type="button" class="filter-btn active" data-filter="all">הכל (8)</button>
+            <button type="button" class="filter-btn" data-filter="hoppy">כשותיות ו-IPA</button>
+            <button type="button" class="filter-btn" data-filter="crisp">קלילות ומרעננות</button>
+            <button type="button" class="filter-btn" data-filter="bold">חזקות ועמוקות</button>
+          </div>
+        </div>
+
+        <div class="beers-grid reveal" id="beersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── OUR STORY SECTION ──────────────────────────────────────────────── -->
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-main reveal">
+          <p class="section-eyebrow" data-i18n="storyEyebrow">מי אנחנו</p>
+          <h2 class="story-title" data-i18n="storyTitle">גדלים לאט, מבשלים טרי, נהנים מכל פחית.</h2>
+          <div class="story-paragraphs">
+            <p data-i18n-html="storyP1"></p>
+            <p data-i18n-html="storyP2"></p>
+            <p data-i18n-html="storyP3"></p>
+          </div>
+        </div>
+
+        <div class="story-facts reveal" id="storyFacts"></div>
+      </div>
+    </section>
+
+    <!-- ── VISIT & CONTACT BAND (CALL BEFORE COMING — NO HOURS, NO E-COMMERCE) -->
+    <section class="visit-section" id="visit">
+      <div class="container">
+        <div class="visit-frame reveal">
+          <div class="visit-main">
+            <p class="visit-eyebrow" data-i18n="visitEyebrow">איך קונים מאיתנו?</p>
+            <h2 class="visit-title" data-i18n="visitTitle">תרימו טלפון ובואו לקחת פחיות קרות.</h2>
+            <p class="visit-text" data-i18n="visitText">
+              אנחנו לא חנות אונליין ואין לנו שעות פתיחה קבועות — אנחנו מבשלה ביתית בבת שלמה. הכי פשוט להתקשר אלינו לפני שבאים: נספר לכם מה טרי וקר במקרר כרגע ונתאם מתי נוח לקפוץ.
+            </p>
+            <div class="visit-actions">
+              <a class="btn btn-primary" href="tel:+972506581791">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span data-i18n="visitBtnCall">התקשרו אלינו · 050-6581791</span>
+              </a>
+              <a class="btn btn-on-teal-outline" href="https://wa.me/972506581791" target="_blank" rel="noopener">
+                <span data-i18n="visitBtnWa">הודעה בוואטסאפ</span>
+              </a>
+              <a class="btn btn-on-teal-outline" href="https://www.instagram.com/parvati_brewery/" target="_blank" rel="noopener">
+                <span data-i18n="visitBtnIg">עקבו באינסטגרם</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-details">
+            <div class="detail-item">
+              <span class="detail-label" data-i18n="detailLocationLabel">איפה אנחנו</span>
+              <span class="detail-value" data-i18n="detailLocationVal">בת שלמה, ישראל</span>
+              <span class="detail-note" data-i18n="detailLocationNote">מבשלה ביתית — כתובת מדויקת בשיחה</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" data-i18n="detailPhoneLabel">טלפון לתיאום</span>
+              <span class="detail-value mono"><a href="tel:+972506581791" dir="ltr">050-6581791</a></span>
+              <span class="detail-note" data-i18n="detailPhoneNote">בלי שעות פתיחה קבועות — פשוט התקשרו לפני שמגיעים</span>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-label" data-i18n="detailSocialLabel">עדכוני באצ׳ים טריים</span>
+              <span class="detail-value mono">
+                <a href="https://www.instagram.com/parvati_brewery/" target="_blank" rel="noopener" dir="ltr">@parvati_brewery</a>
+              </span>
+              <span class="detail-note" data-i18n="detailSocialNote">הצצות לבישולים חדשים וימי פחיות באינסטגרם</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="assets/logo_teal.png" alt="Parvati Brewing Co." width="42" height="42">
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="brandName">מבשלת פרוואטי</span>
+            <span class="brand-sub" dir="ltr" data-i18n="brandSub">PARVATI BREWING CO.</span>
+          </span>
+        </a>
+
+        <div class="footer-links">
+          <a href="https://www.instagram.com/parvati_brewery/" target="_blank" rel="noopener" data-i18n="footerInstagram">אינסטגרם</a>
+          <a href="https://untappd.com/Parvati_Brewery" target="_blank" rel="noopener" data-i18n="footerUntappd">Untappd</a>
+          <a href="tel:+972506581791" class="mono" dir="ltr" data-i18n="footerCall">050-6581791</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© מבשלת פרוואטי · בת שלמה</span>
+        <span class="alcohol-warning" data-i18n="alcoholWarning">אזהרה: צריכה מופרזת של אלכוהול מסכנת חיים ומזיקה לבריאות.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── CAN INSPECTOR MODAL (3D CAN <-> FULL WRAP LABEL ARTWORK) ──────────── -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalName">
+    <div class="modal-dialog">
+      <div class="modal-visual">
+        <div class="modal-visual-top">
+          <div class="view-switch" role="group" aria-label="Can or flat label view">
+            <button type="button" class="view-switch-btn active" id="viewCanBtn" data-i18n="modalViewCan">פחית 3D</button>
+            <button type="button" class="view-switch-btn" id="viewLabelBtn" data-i18n="modalViewLabel">תווית מלאה</button>
+          </div>
+          <span class="mono" style="font-size:0.72rem;opacity:0.75">330ML</span>
+        </div>
+
+        <div class="modal-stage" id="modalStage">
+          <img class="modal-can-img" id="modalCanImg" src="" alt="">
+          <img class="modal-label-img" id="modalLabelImg" src="" alt="">
+        </div>
+
+        <div class="modal-visual-foot">
+          <span id="modalFootText"></span>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <div>
+          <div class="modal-header-row">
+            <div>
+              <div class="modal-num" id="modalNum"></div>
+              <h3 class="modal-name" id="modalName"></h3>
+              <div class="modal-style" id="modalStyle"></div>
+            </div>
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-specs">
+            <div class="modal-spec-cell">
+              <div class="modal-spec-key" data-i18n="modalSpecStyle">סגנון</div>
+              <div class="modal-spec-val" id="modalSpecStyleVal"></div>
+            </div>
+            <div class="modal-spec-cell">
+              <div class="modal-spec-key" data-i18n="modalSpecAbv">אלכוהול</div>
+              <div class="modal-spec-val" id="modalSpecAbvVal"></div>
+            </div>
+            <div class="modal-spec-cell">
+              <div class="modal-spec-key" data-i18n="modalSpecVol">נפח</div>
+              <div class="modal-spec-val" id="modalSpecVolVal"></div>
+            </div>
+          </div>
+
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-notes" id="modalNotes"></div>
+        </div>
+
+        <div class="modal-bottom">
+          <p class="modal-call-hint" data-i18n="modalCallHint">רוצים לבדוק אם יש פחיות קרות במקרר? התקשרו ונתאם:</p>
+          <div class="modal-actions">
+            <a class="btn btn-primary" href="tel:+972506581791" data-i18n="modalCallBtn">התקשרו · 050-6581791</a>
+            <a class="btn btn-outline" id="modalWaBtn" href="https://wa.me/972506581791" target="_blank" rel="noopener" data-i18n="modalWaBtn">וואטסאפ</a>
+          </div>
+          <div class="modal-pager">
+            <button type="button" class="pager-btn" id="modalPrevBtn" data-i18n="modalPrev">הקודמת</button>
+            <button type="button" class="pager-btn" id="modalNextBtn" data-i18n="modalNext">הבאה</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
