@@ -27,10 +27,10 @@
   --terracotta-hover: #be4d1e;
   --sun: #e5b74a;
 
-  /* Typography */
-  --font-display: 'Frank Ruhl Libre', Georgia, serif;
+  /* Typography — single clean, modern sans-serif across Hebrew & English */
+  --font-display: 'Heebo', system-ui, -apple-system, sans-serif;
   --font-body: 'Heebo', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'Heebo', monospace;
+  --font-mono: 'Heebo', system-ui, -apple-system, sans-serif;
 
   /* Spacing & Layout */
   --max-w: 1320px;
@@ -426,7 +426,7 @@ html[dir="rtl"] .hero-kicker {
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 5.4vw, 4.65rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -774,7 +774,7 @@ html[dir="rtl"] .section-eyebrow {
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.8vw, 3.2rem);
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.08;
   color: var(--ink);
 }
