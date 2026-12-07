@@ -2,16 +2,14 @@
 
 Bilingual (**Hebrew RTL + English LTR**) website for **Parvati Brewing Co.**, a small-batch home brewery in Bat Shlomo, Israel.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/avivklas/parvati-website)
-
 ## Connecting to Netlify (Continuous Deployment)
 
 This repository includes a pre-configured `netlify.toml` (publishes the repo root with zero build step and optimized asset caching headers).
 
-1. Go to [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project** → **GitHub**.
+1. Open [Netlify — Import an Existing Project](https://app.netlify.com/start) and choose **Deploy with GitHub**.
 2. Select **`avivklas/parvati-website`**.
-3. Leave **Build command** blank and **Publish directory** as `.` (auto-detected from `netlify.toml`).
-4. Click **Deploy site** — every future push to `main` automatically deploys to Netlify.
+3. Keep **Build command** empty and **Publish directory** as `.` (auto-detected from `netlify.toml`).
+4. Click **Deploy site** — every future push to `main` will deploy automatically.
 
 ## Structure
 
