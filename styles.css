@@ -614,6 +614,10 @@ html[dir="rtl"] .hero-spec-strip {
 .studio-nav-prev { inset-inline-start: 10px; }
 .studio-nav-next { inset-inline-end: 10px; }
 
+html[dir="rtl"] .studio-nav-btn svg {
+  transform: scaleX(-1);
+}
+
 .studio-bottom {
   position: relative;
   z-index: 2;
